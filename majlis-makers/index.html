@@ -209,7 +209,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56
 @media(hover:hover){.pot:hover~.pour{stroke-dashoffset:0;transition:stroke-dashoffset .5s ease-in .45s}.pot:hover~.steam{visibility:hidden}}
 @media(min-width:901px) and (max-height:820px){.hero-t{padding-top:28px}.hero h1{font-size:clamp(38px,4vw,48px);max-width:22ch}.hero .lead{max-width:58ch}.ctas{margin-top:18px}}
 @media(max-width:900px){.hero{min-height:0}.hero-t{padding-bottom:270px}}
-@media(max-width:600px){.hero h1{font-size:34px;max-width:none}.hero-t{padding-top:28px}.ctas .btn{padding-inline:18px}}
+/* phones: the camp is scaled to the screen width (see fitScene), so the text keeps this much room below it, clear of the sun */
+@media(max-width:600px){.hero h1{font-size:34px;max-width:none}.hero-t{padding-top:28px;padding-bottom:calc(55vw + 4px)}.ctas .btn{padding-inline:18px}}
 </style>
 <main>
 <div id="home" data-page="home">
@@ -564,7 +565,7 @@ input[type=range]{padding:0;border:0;min-height:44px;accent-color:#B47817;backgr
 <svg class="sadu" aria-hidden="true"><rect width="100%" height="26" fill="url(#sadu)"/></svg>
 <footer class="foot"><div class="wrap">
 <div><b data-t="brand">Majlis &amp; Makers</b><p data-t="ft1">A Tatweer Hackathon 2026 project from Al Dhafra.</p></div>
-<div><p data-t="ft2">Questions? WhatsApp us directly, with no middlemen:</p><dl class="wal" id="wal"></dl><p class="mail"><span data-t="ft3">Or email us:</span> <a href="mailto:asmaa.fatima.mirza@gmail.com?subject=Majlis%20%26%20Makers" dir="ltr">asmaa.fatima.mirza@gmail.com</a></p></div>
+<div><p data-t="ft2">Questions? WhatsApp us directly, with no middlemen:</p><dl class="wal" id="wal"></dl><p class="mail"><span data-t="ft3">Or email us:</span> <a href="mailto:asmaafatima999@gmail.com?subject=Majlis%20%26%20Makers" dir="ltr">asmaafatima999@gmail.com</a></p></div>
 </div></footer>
 
 <style>
@@ -926,6 +927,10 @@ const S1=[[120,60,3.2,0],[260,120,2.6,.47],[420,40,3.2,.94],[560,150,2.4,1.41],[
 $('stars1').innerHTML=S1.map(s=>starH(...s)).join('');
 /* more stars come out as you scroll */
 {let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;let h='';for(let i=0;i<52;i++){const x=Math.round(rnd()*1200),y=Math.round(10+rnd()*400),r=+(1.1+rnd()*2.2).toFixed(1),d=(rnd()*3.6).toFixed(2);h+=starH(x,y,r,d)}$('stars2').innerHTML=h}
+/* on phones and in tall windows the sky reaches above the drawing, behind the text: stars there too (wide windows never show this part).
+   They are drawn larger because the camp is shown smaller there; a third are always out, the rest come out on scroll */
+{let sd=13;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,h=['',''];for(let i=0;i<48;i++)h[i%3?1:0]+=starH(Math.round(90+rnd()*1050),Math.round(-10-rnd()*1480),+(3.6+rnd()*2.4).toFixed(1),(rnd()*3.6).toFixed(2));
+$('stars1').insertAdjacentHTML('beforeend',h[0]);$('stars2').insertAdjacentHTML('beforeend',h[1])}
 const tent=$('tent'),tgl=()=>{tent.classList.toggle('alt');doorSync()};
 tent.addEventListener('click',tgl);tent.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tgl()}});
 const hero=document.querySelector('.hero'),scn=document.querySelector('.scene');let shot=false,sraf=0;
@@ -950,7 +955,9 @@ at(dur,1240,512,100+S/R*180/Math.PI,1);
 /* both start part-way through the cycle, so nothing waits at load: the first coconut grows after about 2 seconds, the second after about 3 */
 if(palm)palm.animate(PK,{duration:dur,delay:-skip,iterations:Infinity});
 el.animate(K,{duration:dur,delay:-skip,iterations:Infinity,fill:'both'})});
-function fitScene(){const W=scn.clientWidth,H=scn.clientHeight;if(!W||!H)return;scn.setAttribute('preserveAspectRatio',W<600||W/H>1.875?'xMidYMax slice':'xMidYMax meet');scn.setAttribute('viewBox',W<600?'-110 0 1200 640':'0 0 1200 640')}
+/* how the camp fits: wide windows fill the hero with it; taller ones show the whole camp along the bottom, with sky above.
+   Phones show the camp from the rug to the palms, scaled to the screen width, so it never crops to a strip as the text grows */
+function fitScene(){const W=scn.clientWidth,H=scn.clientHeight;if(!W||!H)return;const ph=W<600;scn.setAttribute('preserveAspectRatio',!ph&&W/H>1.875?'xMidYMax slice':'xMidYMax meet');scn.setAttribute('viewBox',ph?'90 40 1050 600':'0 0 1200 640')}
 const sceneObs=new ResizeObserver(fitScene);sceneObs.observe(scn);fitScene();
 /* keep the dallah, its steam and the smoke below the hero text: in short windows the hero grows (--need) so the camp moves down.
    The camp is anchored to the hero's bottom and its scale depends only on the width, so the art moves down 1:1 with the extra height. */
