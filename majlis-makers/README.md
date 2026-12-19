@@ -179,24 +179,6 @@ With messages going to five different phones, the team needs one place to see ev
 
 The log records that a visitor tapped the send button, not that they sent the WhatsApp message, so a row can appear without a WhatsApp message to match.
 
-**Set it up (about 10 minutes):**
-1. Create a new Google Sheet in the team's Google account (go to `sheets.new`), and name it, for example *Majlis & Makers requests*.
-2. In the sheet, open **Extensions > Apps Script**. A code editor opens in a new tab with a few lines of sample code. Delete them, paste in everything from `request-log.gs`, and save (**Ctrl+S**).
-3. In the toolbar, choose `testLog` in the function list and click **Run**. Google asks for permission:
-   1. Click **Review permissions** and choose your Google account.
-   2. Google warns that it **hasn't verified this app**. That's expected: it's your own script. Click **Advanced**, then **Go to … (unsafe)**, then **Allow**.
-
-   Back in the sheet, a **Feedback** tab appears with one test row, which you can delete.
-4. In the code editor, click **Deploy > New deployment**. Click the gear next to *Select type* and choose **Web app**. Set *Execute as* to **Me** and *Who has access* to **Anyone**, then click **Deploy**. Copy the **Web app URL**, which ends in `/exec`. To check it, open that URL in your browser: it should say *"The Majlis & Makers request log is running."*
-5. In `index.html`, paste the URL between the quotes in `const LOG_URL='';` and publish the site again.
-6. Send a test booking from the live site and check that a row appears in the **Bookings** tab.
-
-If *Who has access* doesn't offer **Anyone**, the account is a school or work account that blocks public web apps. Use a personal Gmail account instead.
-
-To turn the log off, empty `LOG_URL` again. If you change `request-log.gs` later, use **Deploy > Manage deployments > Edit > New version** so the URL stays the same.
-
-> The web app URL accepts rows from anyone who finds it, so the sheet could receive junk rows. Share the sheet only with the team: it holds visitors' names and phone numbers.
-
 ### Phone numbers
 - Every phone field has a country picker with a small flag and the dialling code. It starts on the UAE (+971), lists the other Gulf countries next, then about 65 more countries from A to Z. Country names show in Arabic on the Arabic site.
 - The number box keeps digits only and checks the length for the chosen country (for example 8 or 9 digits for the UAE).
@@ -238,8 +220,6 @@ The whole site is **one HTML file** with its own styles and script. It needs no 
 
 1. Download or clone this repository.
 2. Open `index.html` in a browser.
-
-To publish it, upload the folder to any static host, such as GitHub Pages or Netlify.
 
 ## Project structure
 
