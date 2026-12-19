@@ -211,6 +211,9 @@ All in the `screenshots` folder:
 | `06-gift-box.png` | Gift box builder: 50 National Day boxes, AED 8,808, with where the money goes |
 | `07-retreats.png` | The three retreat packages |
 | `08-cultivators.png` | Cultivator profiles, with the footer and its WhatsApp numbers |
+| `09-booking-calendar.png` | The booking window: the festival calendar, with past days greyed out and a dot on today, the session times and the live total |
+| `10-gift-box-arabic.png` | The gift box builder in Arabic, right to left: the same 50-box order, AED 8,808, with where the money goes |
+| `11-phone-night.png` | The home page on a phone in dark mode: the night camp under the moon and stars |
 
 ---
 
