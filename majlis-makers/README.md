@@ -4,7 +4,7 @@
 
 A Tatweer Hackathon 2026 project · **Track 2: Community** ("From visitors to opportunity")
 
-> **Live site:** _add link_
+> **Live site:** https://pythonti.github.io/Majlis-and-Makers/majlis-makers/ 
 
 ---
 
