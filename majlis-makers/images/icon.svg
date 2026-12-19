@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<!-- Majlis & Makers tab icon: the logo's golden dallah on its cream disc, ringed in the coffee brown of the menu bar -->
+<defs><g id="dl"><path d="M13 43.5H31L30 42C35 40.5 35.5 34 29.5 30.5C27 29 26 28 26.2 27C26.5 25 30.5 24.5 30.5 22.2L27.5 20.2H16.5L13.5 22.2C13.5 24.5 17.5 25 17.8 27C18 28 17 29 14.5 30.5C8.5 34 9 40.5 14 42Z"/><path d="M30.5 38C37 37 41 31 41.5 22C41.8 17 43 14 46 12C43.5 12.5 41.5 14.5 39.5 18C38.2 24 35.5 30 29.5 33Z"/><path d="M16 21C9 20.5 5 24 6 29C6.8 33 10 35.5 14 35.5L14.5 33C11.5 33 9 31.5 8.6 28.6C8 25 11 23.3 16 23.5Z"/><path d="M16.2 20.4H27.8V18.4H16.2Z"/><path d="M17 18.6C17 14.5 20 12.6 22 10.4C24 12.6 27 14.5 27 18.6Z"/><path d="M21.2 11V8.2H22.8V11Z"/><circle cx="22" cy="7.4" r="1.7"/><path d="M22 2.4L23.1 6H20.9Z"/></g></defs>
+<circle cx="24" cy="24" r="24" fill="#5B3A29"/>
+<g transform="translate(24 24) scale(.89) translate(-24 -24)">
+<circle cx="24" cy="24" r="23" fill="#FBF5EC"/>
+<g transform="translate(3.2 5.2) scale(.8)">
+<use href="#dl" fill="#9C6614" stroke="#9C6614" stroke-width="2" stroke-linejoin="round"/>
+<use href="#dl" fill="#D99A2B"/>
+<path d="M17.8 27H26.2M14 22.6H30M10.6 37.4H31M17.4 16.2H26.6" fill="none" stroke="#9C6614" stroke-width=".9"/>
+</g>
+</g>
+</svg>
