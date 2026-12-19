@@ -214,6 +214,7 @@ All in the `screenshots` folder:
 | `09-booking-calendar.png` | The booking window: the festival calendar, with past days greyed out and a dot on today, the session times and the live total |
 | `10-gift-box-arabic.png` | The gift box builder in Arabic, right to left: the same 50-box order, AED 8,808, with where the money goes |
 | `11-phone-night.png` | The home page on a phone in dark mode: the night camp under the moon and stars |
+| `12-retreat-enquiry.png` | A filled-in retreat enquiry: a school group of 30 for the Liwa heritage day in March 2027, with the live estimate (AED 8,100) and where it goes on WhatsApp |
 
 ---
 
