@@ -4,7 +4,7 @@
 
 A Tatweer Hackathon 2026 project · **Track 2: Community** ("From visitors to opportunity")
 
-> **Live site:** https://pythonti.github.io/Majlis-and-Makers/majlis-makers/ 
+> **Live site:** https://pythonti.github.io/Majlis-and-Makers/majlis-makers/
 
 ---
 
@@ -46,6 +46,7 @@ The site has seven tabs: **Home, Cultivators, Workshops, Gift boxes, Retreats, S
   - **Coconuts** grow on two of the palms and swing with them, wobble, fall onto the dune, bounce, and roll off the edge of the screen, one after another.
   - **Palms sway** in gusts of wind while their fronds flutter, and light glints drift across the pond.
   - **Smoke and steam** rise from the brazier and the coffee pot.
+  - **On phones:** the whole camp, from the rug to the palms, sits along the bottom under the text, sized to the screen width. The sky reaches up behind the text, with stars of its own at night.
 - Two buttons lead straight to **Book a workshop** and **Build a gift box**, with a note that workshops run during Liwa Festival, 11 December to 2 January.
 - **The year at a glance:** three cards for festival workshops (December to January), company gift boxes (all year) and team retreats (February to November). Each card opens its page.
 - **A little history:** a short introduction to Al Dhafra for visitors: the largest region of Abu Dhabi (called the Western Region until 2017), and how families lived by the seasons between the Liwa date harvest and the open desert. Three fact cards sit beside it:
@@ -167,7 +168,7 @@ Below the team, a **feedback form** lets visitors tell us what they liked or wha
 - Required fields are checked first, with a short message explaining what's missing.
 - If WhatsApp doesn't open, the message appears in a box with a **Copy message** button and the number to send it to.
 - The footer, shown on every page, lists every service with its number. Each number opens a short question for that service, ready to send, such as *"👋 Hello Majlis & Makers! I have a question about company gift boxes."* (in Arabic when the site is in Arabic).
-- Under the numbers, the footer also gives the team's email, asmaa.fatima.mirza@gmail.com, for anyone who would rather email. It opens a new email with the subject *Majlis & Makers*.
+- Below the numbers, the footer also gives the team's email, **majlismakers@gmail.com**. It opens a new email with the subject *Majlis & Makers*.
 
 ### Request log
 With messages going to five different phones, the team needs one place to see everything that came in. When the request log is switched on, every form that passes its checks also saves a copy to a shared Google Sheet as the visitor taps the send button:
@@ -179,6 +180,24 @@ With messages going to five different phones, the team needs one place to see ev
 - When the log is on, each form also tells visitors: *"A copy is also saved to our team's request log."*
 
 The log records that a visitor tapped the send button, not that they sent the WhatsApp message, so a row can appear without a WhatsApp message to match.
+
+**Set it up (about 10 minutes):**
+1. Create a new Google Sheet in the team's Google account (go to `sheets.new`), and name it, for example *Majlis & Makers requests*.
+2. In the sheet, open **Extensions > Apps Script**. A code editor opens in a new tab with a few lines of sample code. Delete them, paste in everything from `request-log.gs`, and save (**Ctrl+S**).
+3. In the toolbar, choose `testLog` in the function list and click **Run**. Google asks for permission:
+   1. Click **Review permissions** and choose your Google account.
+   2. Google warns that it **hasn't verified this app**. That's expected: it's your own script. Click **Advanced**, then **Go to … (unsafe)**, then **Allow**.
+
+   Back in the sheet, a **Feedback** tab appears with one test row, which you can delete.
+4. In the code editor, click **Deploy > New deployment**. Click the gear next to *Select type* and choose **Web app**. Set *Execute as* to **Me** and *Who has access* to **Anyone**, then click **Deploy**. Copy the **Web app URL**, which ends in `/exec`. To check it, open that URL in your browser: it should say *"The Majlis & Makers request log is running."*
+5. In `index.html`, paste the URL between the quotes in `const LOG_URL='';` and publish the site again.
+6. Send a test booking from the live site and check that a row appears in the **Bookings** tab.
+
+If *Who has access* doesn't offer **Anyone**, the account is a school or work account that blocks public web apps. Use a personal Gmail account instead.
+
+To turn the log off, empty `LOG_URL` again. If you change `request-log.gs` later, use **Deploy > Manage deployments > Edit > New version** so the URL stays the same.
+
+> The web app URL accepts rows from anyone who finds it, so the sheet could receive junk rows. Share the sheet only with the team: it holds visitors' names and phone numbers.
 
 ### Phone numbers
 - Every phone field has a country picker with a small flag and the dialling code. It starts on the UAE (+971), lists the other Gulf countries next, then about 65 more countries from A to Z. Country names show in Arabic on the Arabic site.
@@ -222,6 +241,8 @@ The whole site is **one HTML file** with its own styles and script. It needs no 
 1. Download or clone this repository.
 2. Open `index.html` in a browser.
 
+To publish it, upload the folder to any static host, such as GitHub Pages or Netlify.
+
 ## Project structure
 
 ```
@@ -243,7 +264,7 @@ The data is in the `<script>` near the end of `index.html`. Each entry has an En
 | WhatsApp numbers for each service | `WA`: each entry is the number in digits only, then how it's shown |
 | Request log (Google Sheet) | `LOG_URL` (empty means off; see [Request log](#request-log)) |
 | Footer messages for each service | `'wa-iw'`, `'wa-ig'`, `'wa-ir'` and `'wa-if'` in `EN` and `AR` |
-| Team email in the footer | the `mailto:` link in the footer near the end of `index.html` |
+| Team email in the footer | the `mailto:` link in the footer of `index.html` (change the address in both places on that line); the Arabic label is `ft3` in `AR` |
 | Cultivators | `M` (`g:'f'` or `g:'m'` picks the portrait) |
 | Workshops: price, length, group size, photo | `W` |
 | Workshops: who it suits and where bookings go | `W`: `age` (the youngest age), `lv` (`'b'` beginner friendly, `'i'` some experience helps), `wa` (a key of `WA`) and `s` (the short name in the footer) |
